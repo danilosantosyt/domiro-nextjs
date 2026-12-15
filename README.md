@@ -1,13 +1,13 @@
-# Domiro Next.js
+# Projectus Concursos — Next.js
 
 Recriação do site Projectus Concursos, originalmente em PHP, usando Next.js,
-TypeScript e App Router. O projeto legado foi mantido na raiz do repositório;
-esta aplicação independente está em `domiro-next`.
+TypeScript e App Router. Esta aplicação é independente e está na raiz deste
+repositório.
 
 ## Desenvolvimento
 
 ```powershell
-cd domiro-next
+npm install
 npm run dev
 ```
 
@@ -23,3 +23,6 @@ npm run build
 
 O tema claro/escuro é salvo no navegador e os dados compartilhados dos cursos
 ficam em `src/data/courses.ts`.
+
+No Vercel, importe este repositório e use a raiz (`./`) como diretório do
+projeto. As configurações padrão do Next.js são suficientes para o deploy.
