@@ -217,8 +217,8 @@ main {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    min-height: 310px;
-    padding: 30px;
+    min-height: 390px;
+    padding: 0;
     border: 1px solid rgba(18, 53, 91, 0.08);
     border-radius: 20px;
     background: var(--surface);
@@ -226,25 +226,17 @@ main {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.curso::before {
-    position: absolute;
-    inset: 0 auto auto 0;
+.curso-imagem {
+    position: relative;
+    flex: 0 0 auto;
     width: 100%;
-    height: 5px;
-    background: var(--cor-curso);
-    content: "";
+    aspect-ratio: 7 / 2;
+    overflow: hidden;
+    background: var(--navy-dark);
 }
 
-.curso::after {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    right: -90px;
-    bottom: -110px;
-    border-radius: 50%;
-    background: var(--cor-curso);
-    opacity: 0.06;
-    content: "";
+.curso-imagem img {
+    object-fit: cover;
 }
 
 .curso:hover {
@@ -252,16 +244,25 @@ main {
     box-shadow: var(--shadow-lg);
 }
 
+.curso-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px;
+    text-align: center;
+}
+
 .curso h2 {
-    margin: 10px 0 14px;
-    color: var(--cor-curso);
-    font-size: 25px;
-    line-height: 1.25;
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-size: clamp(24px, 2.5vw, 34px);
+    line-height: 1.15;
+    text-transform: uppercase;
 }
 
 .curso p {
     flex-grow: 1;
-    margin: 0 0 26px;
+    margin: 0 0 22px;
     color: var(--muted);
     line-height: 1.7;
 }
@@ -291,7 +292,7 @@ button {
 }
 
 .curso a {
-    align-self: flex-start;
+    align-self: center;
     margin-top: auto;
 }
 
@@ -302,6 +303,18 @@ button:hover {
     background: #23c483;
     color: #fff;
     box-shadow: 0 14px 28px rgba(35, 196, 131, 0.32);
+}
+
+.curso a {
+    background: var(--accent);
+    color: var(--navy-dark);
+    box-shadow: 0 8px 20px rgba(231, 166, 20, 0.24);
+}
+
+.curso a:hover {
+    background: #f5b929;
+    color: var(--navy-dark);
+    box-shadow: 0 14px 28px rgba(231, 166, 20, 0.36);
 }
 
 .curso a:active,
@@ -602,18 +615,6 @@ button:focus-visible {
     --cor-curso-sombra: rgba(53, 94, 59, 0.4);
 }
 
-.curso a {
-    background: var(--accent);
-    color: var(--navy-dark);
-    box-shadow: 0 8px 20px rgba(231, 166, 20, 0.24);
-}
-
-.curso a:hover {
-    background: #f5b929;
-    color: var(--navy-dark);
-    box-shadow: 0 14px 28px rgba(231, 166, 20, 0.36);
-}
-
 #voltar-topo {
     position: fixed;
     z-index: 1000;
@@ -842,7 +843,7 @@ html.revelacoes-ativas .cursos .curso.aparecer-ao-rolar {
 
     .curso {
         min-height: 0;
-        padding: 26px;
+        padding: 0;
     }
 
     .concursos-prefeitura,
