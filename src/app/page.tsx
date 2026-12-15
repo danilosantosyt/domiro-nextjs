@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { PageEffects } from "@/components/PageEffects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { COURSES } from "@/data/courses";
@@ -29,9 +30,19 @@ export default function Home() {
               className={`curso tema-${course.theme}`}
               key={course.slug}
             >
-              <h2>{course.name}</h2>
-              <p>{course.cardDescription}</p>
-              <Link href={`/cursos/${course.slug}`}>Quero saber mais</Link>
+              <div className="curso-imagem">
+                <Image
+                  src={course.cardImage}
+                  alt=""
+                  fill
+                  sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 900px) calc((100vw - 56px) / 2), 360px"
+                />
+              </div>
+              <div className="curso-conteudo">
+                <h2>{course.name}</h2>
+                <p>{course.cardDescription}</p>
+                <Link href={`/cursos/${course.slug}`}>Quero saber mais</Link>
+              </div>
             </article>
           ))}
         </section>

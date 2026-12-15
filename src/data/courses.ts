@@ -2,6 +2,7 @@ export type Course = {
   slug: string;
   name: string;
   heading: string;
+  cardImage: string;
   theme: "marinha" | "aeronautica" | "exercito";
   cardDescription: string;
   about: string;
@@ -20,6 +21,7 @@ export const COURSES = [
     slug: "fuzileiro",
     name: "Fuzileiro Naval",
     heading: "Fuzileiro Naval",
+    cardImage: "/images/courses/fuzileiro-naval.jpg",
     theme: "marinha",
     cardDescription:
       "Preparação voltada para quem deseja conquistar uma vaga no curso de Fuzileiro Naval.",
@@ -56,6 +58,7 @@ export const COURSES = [
     slug: "aprendiz-marinheiro",
     name: "Aprendiz de Marinheiro",
     heading: "Aprendiz de Marinheiro",
+    cardImage: "/images/courses/aprendiz-de-marinheiro.jpg",
     theme: "marinha",
     cardDescription:
       "Conteúdo organizado para estudantes que querem se preparar para o concurso de Aprendiz de Marinheiro.",
@@ -68,6 +71,7 @@ export const COURSES = [
     slug: "epcar",
     name: "EPCAR",
     heading: "EPCAR",
+    cardImage: "/images/courses/epcar.jpg",
     theme: "aeronautica",
     cardDescription:
       "Curso preparatório para candidatos à Escola Preparatória de Cadetes do Ar.",
@@ -80,6 +84,7 @@ export const COURSES = [
     slug: "essa",
     name: "EsSA",
     heading: "EsSA",
+    cardImage: "/images/courses/essa.jpg",
     theme: "exercito",
     cardDescription:
       "Preparação focada no concurso da Escola de Sargentos das Armas.",
@@ -92,6 +97,7 @@ export const COURSES = [
     slug: "colegio-naval",
     name: "Colégio Naval",
     heading: "Colégio Naval",
+    cardImage: "/images/courses/colegio-naval.jpg",
     theme: "marinha",
     cardDescription:
       "Conteúdo direcionado aos estudantes que desejam ingressar no Colégio Naval.",
@@ -104,6 +110,7 @@ export const COURSES = [
     slug: "eear",
     name: "EEAR",
     heading: "EEAR",
+    cardImage: "/images/courses/eear.jpg",
     theme: "aeronautica",
     cardDescription:
       "Curso preparatório para candidatos à Escola de Especialistas de Aeronáutica.",
