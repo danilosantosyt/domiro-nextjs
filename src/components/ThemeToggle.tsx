@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, type ChangeEvent } from "react";
+import { useEffect, useRef, type ChangeEvent } from "react";
 
 export function ThemeToggle() {
+  const transitionTimeout = useRef<number | null>(null);
+
   useEffect(() => {
     const darkTheme = window.localStorage.getItem("projectus-tema") === "escuro";
     document.documentElement.dataset.theme = darkTheme ? "dark" : "light";
@@ -11,16 +13,38 @@ export function ThemeToggle() {
       input.checked = !darkTheme;
       input.setAttribute("aria-label", darkTheme ? "Tema escuro" : "Tema claro");
     }
+
+    return () => {
+      if (transitionTimeout.current !== null) {
+        window.clearTimeout(transitionTimeout.current);
+      }
+    };
   }, []);
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const isLightTheme = event.currentTarget.checked;
-    document.documentElement.dataset.theme = isLightTheme ? "light" : "dark";
+    const root = document.documentElement;
+    root.dataset.theme = isLightTheme ? "light" : "dark";
     window.localStorage.setItem("projectus-tema", isLightTheme ? "claro" : "escuro");
     event.currentTarget.setAttribute(
       "aria-label",
       isLightTheme ? "Tema claro" : "Tema escuro",
     );
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.remove("theme-transitioning");
+      void root.offsetWidth;
+      root.classList.add("theme-transitioning");
+
+      if (transitionTimeout.current !== null) {
+        window.clearTimeout(transitionTimeout.current);
+      }
+
+      transitionTimeout.current = window.setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+        transitionTimeout.current = null;
+      }, 360);
+    }
   }
 
   return (

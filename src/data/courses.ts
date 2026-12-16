@@ -2,7 +2,7 @@ export type Course = {
   slug: string;
   name: string;
   heading: string;
-  cardImage: string;
+  cardImage: { src: string; width: number; height: number };
   theme: "marinha" | "aeronautica" | "exercito";
   cardDescription: string;
   about: string;
@@ -21,7 +21,11 @@ export const COURSES = [
     slug: "fuzileiro",
     name: "Fuzileiro Naval",
     heading: "Fuzileiro Naval",
-    cardImage: "/images/courses/fuzileiro-naval.jpg",
+    cardImage: {
+      src: "/images/courses/fuzileiro-naval.jpg",
+      width: 456,
+      height: 130,
+    },
     theme: "marinha",
     cardDescription:
       "Preparação voltada para quem deseja conquistar uma vaga no curso de Fuzileiro Naval.",
@@ -58,7 +62,11 @@ export const COURSES = [
     slug: "aprendiz-marinheiro",
     name: "Aprendiz de Marinheiro",
     heading: "Aprendiz de Marinheiro",
-    cardImage: "/images/courses/aprendiz-de-marinheiro.jpg",
+    cardImage: {
+      src: "/images/courses/aprendiz-de-marinheiro.jpg",
+      width: 456,
+      height: 130,
+    },
     theme: "marinha",
     cardDescription:
       "Conteúdo organizado para estudantes que querem se preparar para o concurso de Aprendiz de Marinheiro.",
@@ -71,7 +79,7 @@ export const COURSES = [
     slug: "epcar",
     name: "EPCAR",
     heading: "EPCAR",
-    cardImage: "/images/courses/epcar.jpg",
+    cardImage: { src: "/images/courses/epcar.jpg", width: 456, height: 130 },
     theme: "aeronautica",
     cardDescription:
       "Curso preparatório para candidatos à Escola Preparatória de Cadetes do Ar.",
@@ -84,7 +92,7 @@ export const COURSES = [
     slug: "essa",
     name: "EsSA",
     heading: "EsSA",
-    cardImage: "/images/courses/essa.jpg",
+    cardImage: { src: "/images/courses/essa.jpg", width: 456, height: 130 },
     theme: "exercito",
     cardDescription:
       "Preparação focada no concurso da Escola de Sargentos das Armas.",
@@ -97,7 +105,11 @@ export const COURSES = [
     slug: "colegio-naval",
     name: "Colégio Naval",
     heading: "Colégio Naval",
-    cardImage: "/images/courses/colegio-naval.jpg",
+    cardImage: {
+      src: "/images/courses/colegio-naval.jpg",
+      width: 456,
+      height: 130,
+    },
     theme: "marinha",
     cardDescription:
       "Conteúdo direcionado aos estudantes que desejam ingressar no Colégio Naval.",
@@ -110,7 +122,7 @@ export const COURSES = [
     slug: "eear",
     name: "EEAR",
     heading: "EEAR",
-    cardImage: "/images/courses/eear.jpg",
+    cardImage: { src: "/images/courses/eear.jpg", width: 456, height: 130 },
     theme: "aeronautica",
     cardDescription:
       "Curso preparatório para candidatos à Escola de Especialistas de Aeronáutica.",

@@ -34,6 +34,38 @@ html {
     scroll-behavior: smooth;
 }
 
+html.theme-transitioning::after {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: var(--theme-transition-color);
+    content: "";
+    pointer-events: none;
+    animation: theme-transition-overlay 360ms ease-in-out both;
+}
+
+:root[data-theme="light"] {
+    --theme-transition-color: #fff;
+}
+
+:root[data-theme="dark"] {
+    --theme-transition-color: #0d1722;
+}
+
+@keyframes theme-transition-overlay {
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 0.22;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
 body {
     margin: 0;
     background:
@@ -83,6 +115,37 @@ header.container {
         rgba(0, 0, 0, 0.56) calc(100% - 20px),
         transparent 100%
     );
+}
+
+.site-logo {
+    position: absolute;
+    z-index: 4;
+    top: 20px;
+    left: clamp(16px, calc((100% - 1120px) / 2), 32px);
+    display: block;
+    width: clamp(44px, 5vw, 60px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.site-logo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.site-logo:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
 }
 
 header h1 {
@@ -227,16 +290,16 @@ main {
 }
 
 .curso-imagem {
-    position: relative;
     flex: 0 0 auto;
     width: 100%;
-    aspect-ratio: 7 / 2;
     overflow: hidden;
     background: var(--navy-dark);
 }
 
 .curso-imagem img {
-    object-fit: cover;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .curso:hover {
@@ -886,6 +949,11 @@ html.revelacoes-ativas .cursos .curso.aparecer-ao-rolar {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    html.theme-transitioning::after {
+        display: none;
+        animation: none;
     }
 
     *,

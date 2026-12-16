@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="pagina-inicial">
       <SiteHeader
-        title="Projectus Concursos"
+        title="ProjectConcursos"
         description="Escolha o curso desejado e saiba mais sobre a preparação."
         shineTitle
         showNavigation
@@ -32,10 +32,11 @@ export default function Home() {
             >
               <div className="curso-imagem">
                 <Image
-                  src={course.cardImage}
+                  src={course.cardImage.src}
                   alt=""
-                  fill
-                  sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 900px) calc((100vw - 56px) / 2), 360px"
+                  width={course.cardImage.width}
+                  height={course.cardImage.height}
+                  unoptimized
                 />
               </div>
               <div className="curso-conteudo">
