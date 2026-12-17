@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     default: "Projectus Concursos | Cursos Preparatórios Militares",
     template: "%s | Projectus Concursos",
   },
+  icons: {
+    icon: "/images/project-concursos-icone.png",
+  },
   description:
     "Cursos preparatórios para concursos militares: Fuzileiro Naval, Aprendiz de Marinheiro, EPCAR, EsSA, Colégio Naval e EEAR.",
 };

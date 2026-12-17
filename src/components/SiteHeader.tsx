@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -20,18 +19,6 @@ export function SiteHeader({
       <div className="header-stars--small" aria-hidden="true" />
       <div className="header-stars--medium" aria-hidden="true" />
       <div className="header-stars--large" aria-hidden="true" />
-      <Link
-        className="site-logo"
-        href="/"
-        aria-label="Project Concursos — página inicial"
-      >
-        <Image
-          src="/images/project-concursos-icone.png"
-          alt=""
-          width={512}
-          height={512}
-        />
-      </Link>
       <ThemeToggle />
       <h1 className={shineTitle ? "btn-shine" : undefined}>{title}</h1>
       <p>{description}</p>

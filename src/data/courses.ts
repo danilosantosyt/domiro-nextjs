@@ -90,8 +90,8 @@ export const COURSES = [
   },
   {
     slug: "essa",
-    name: "EsSA",
-    heading: "EsSA",
+    name: "ESA",
+    heading: "ESA",
     cardImage: { src: "/images/courses/essa.jpg", width: 456, height: 130 },
     theme: "exercito",
     cardDescription:

@@ -117,37 +117,6 @@ header.container {
     );
 }
 
-.site-logo {
-    position: absolute;
-    z-index: 4;
-    top: 20px;
-    left: clamp(16px, calc((100% - 1120px) / 2), 32px);
-    display: block;
-    width: clamp(44px, 5vw, 60px);
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 14px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.site-logo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.site-logo:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
-}
-
-.site-logo:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
-}
-
 header h1 {
     position: relative;
     z-index: 2;
@@ -368,13 +337,15 @@ button:hover {
     box-shadow: 0 14px 28px rgba(35, 196, 131, 0.32);
 }
 
-.curso a {
+.curso a,
+.acoes a {
     background: var(--accent);
     color: var(--navy-dark);
     box-shadow: 0 8px 20px rgba(231, 166, 20, 0.24);
 }
 
-.curso a:hover {
+.curso a:hover,
+.acoes a:hover {
     background: #f5b929;
     color: var(--navy-dark);
     box-shadow: 0 14px 28px rgba(231, 166, 20, 0.36);
@@ -630,22 +601,6 @@ button:focus-visible {
     flex-wrap: wrap;
     gap: 14px;
     margin-top: 26px;
-}
-
-.acoes .voltar {
-    background: var(--surface);
-    color: var(--navy);
-    box-shadow: none;
-}
-
-.acoes .voltar:hover {
-    background: var(--navy);
-    color: #fff;
-}
-
-:root[data-theme="dark"] .acoes .voltar {
-    background: #26384b;
-    color: #e8edf5;
 }
 
 :root[data-theme="dark"] .tema-marinha {
@@ -964,6 +919,12 @@ html.revelacoes-ativas .cursos .curso.aparecer-ao-rolar {
 
     header h1 {
         animation: none;
+    }
+}
+
+@media (max-width: 1399px) {
+    .pagina-curso main > .valores-cursos {
+        width: 100%;
     }
 }
 

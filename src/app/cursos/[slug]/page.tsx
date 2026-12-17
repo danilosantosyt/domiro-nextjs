@@ -79,6 +79,24 @@ export default async function CoursePage({ params }: CoursePageProps) {
           </ul>
         </section>
 
+        <aside className="valores-cursos" aria-labelledby="titulo-valores">
+          <h2 id="titulo-valores">Valores do curso</h2>
+          <p className="curso-selecionado">{course.name}</p>
+          <dl>
+            <div>
+              <dt>Valor antes do desconto</dt>
+              <dd className="valor-anterior">{course.originalPrice}</dd>
+            </div>
+            <div>
+              <dt>Valor com desconto</dt>
+              <dd className="valor-com-desconto">{course.launchPrice}</dd>
+            </div>
+          </dl>
+          <Link className="botao-pagamento" href="/#contato">
+            Efetuar pagamento
+          </Link>
+        </aside>
+
         <section>
           <h2>Quer participar?</h2>
           <p>
@@ -94,23 +112,6 @@ export default async function CoursePage({ params }: CoursePageProps) {
         </section>
       </main>
 
-      <aside className="valores-cursos" aria-labelledby="titulo-valores">
-        <h2 id="titulo-valores">Valores do curso</h2>
-        <p className="curso-selecionado">{course.name}</p>
-        <dl>
-          <div>
-            <dt>Valor antes do desconto</dt>
-            <dd className="valor-anterior">{course.originalPrice}</dd>
-          </div>
-          <div>
-            <dt>Valor com desconto</dt>
-            <dd className="valor-com-desconto">{course.launchPrice}</dd>
-          </div>
-        </dl>
-        <Link className="botao-pagamento" href="/#contato">
-          Efetuar pagamento
-        </Link>
-      </aside>
       <PageEffects key={slug} />
     </div>
   );
