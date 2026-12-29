@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CartCountLink } from "@/components/CartCountLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 type SiteHeaderProps = {
@@ -26,6 +27,7 @@ export function SiteHeader({
         <nav className="acoes navegacao-cabecalho" aria-label="Navegação principal">
           <Link href="/quem-somos">Quem somos?</Link>
           <Link href="/#contato">Entrar em contato</Link>
+          <CartCountLink />
         </nav>
       )}
     </header>

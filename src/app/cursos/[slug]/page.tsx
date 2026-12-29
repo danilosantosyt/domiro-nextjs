@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AddToCartButton } from "@/components/AddToCartButton";
 import { PageEffects } from "@/components/PageEffects";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
@@ -92,9 +93,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
               <dd className="valor-com-desconto">{course.launchPrice}</dd>
             </div>
           </dl>
-          <Link className="botao-pagamento" href="/#contato">
-            Efetuar pagamento
-          </Link>
+          <AddToCartButton slug={course.slug} courseName={course.name} />
         </aside>
 
         <section>
@@ -105,6 +104,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
           </p>
           <div className="acoes">
             <Link href="/#contato">Entrar em contato</Link>
+            <Link href="/carrinho">Ver carrinho</Link>
             <Link className="voltar" href="/">
               Voltar aos cursos
             </Link>

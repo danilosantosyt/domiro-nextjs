@@ -65,6 +65,20 @@ export default function Home() {
             Entre em contato para conhecer valores, datas e conteúdos de cada
             curso.
           </p>
+          <a
+            className="botao-whatsapp"
+            href="https://wa.me/5521981493620?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ProjectusConcursos%20e%20gostaria%20de%20adquirir%20um%20produto"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src="/images/whatsapp.png"
+              alt=""
+              width={512}
+              height={512}
+            />
+            WhatsApp
+          </a>
         </section>
       </main>
       <PageEffects />
