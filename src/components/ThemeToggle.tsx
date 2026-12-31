@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type ChangeEvent } from "react";
+import { useLayoutEffect, useRef, type ChangeEvent } from "react";
 
 export function ThemeToggle() {
   const transitionTimeout = useRef<number | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const darkTheme = window.localStorage.getItem("projectus-tema") === "escuro";
     document.documentElement.dataset.theme = darkTheme ? "dark" : "light";
     const input = document.querySelector<HTMLInputElement>(".tema-toggle__input");

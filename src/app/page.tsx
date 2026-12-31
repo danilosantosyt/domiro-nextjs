@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="pagina-inicial">
       <SiteHeader
-        title="ProjectConcursos"
+        title="ProjectusConcursos"
         description="Escolha o curso desejado e saiba mais sobre a preparação."
         shineTitle
         showNavigation

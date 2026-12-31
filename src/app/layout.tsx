@@ -16,7 +16,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth">
+    <html
+      lang="pt-BR"
+      data-theme="light"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){var theme=localStorage.getItem("projectus-tema");document.documentElement.dataset.theme=theme==="escuro"?"dark":"light"})()',
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
